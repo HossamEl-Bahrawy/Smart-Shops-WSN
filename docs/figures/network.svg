@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="400" viewBox="0 0 1060 400">
+<title>Shop telemetry and fan control</title>
+<desc>Three nodes send sensor data to both gateways. The active gateway exchanges readings and commands with Flask. The standby tracks heartbeats and caches readings.</desc>
+<rect width="1060" height="400" rx="18" fill="#10253a"/>
+<g font-family="Arial, sans-serif">
+<g fill="#98bacf" font-size="15" font-weight="bold" letter-spacing="2">
+<text x="32" y="39">SHOP NODES</text><text x="406" y="39">GATEWAYS</text><text x="798" y="39">LOCAL SERVER</text>
+</g>
+<g stroke="#426079" stroke-width="1.5" fill="#19364e">
+<rect x="30" y="64" width="220" height="260" rx="12"/>
+<rect x="406" y="64" width="234" height="102" rx="12" stroke="#4ed8bf"/>
+<rect x="406" y="222" width="234" height="102" rx="12"/>
+<rect x="798" y="64" width="232" height="102" rx="12"/>
+<rect x="798" y="222" width="232" height="102" rx="12"/>
+</g>
+<g fill="#ffffff" font-size="21" font-weight="bold">
+<text x="50" y="102">3 × ESP32-S3</text>
+<text x="426" y="103">Active</text><text x="426" y="261">Standby</text>
+<text x="818" y="103">Flask + SQLite</text><text x="818" y="261">Dashboard</text>
+</g>
+<g fill="#d1e3ef" font-size="17">
+<text x="50" y="148">IR beam pair</text><text x="50" y="178">DHT11 · ACS712</text><text x="50" y="208">MQ-135 in Shop 1</text>
+<path d="M50 237H228" stroke="#426079"/>
+<text x="50" y="282">PWM fan driver</text>
+<text x="426" y="137">Forward data · poll API</text><text x="426" y="295">Cache latest readings</text>
+<text x="818" y="137">Store data · run rules</text><text x="818" y="295">Charts · fan controls</text>
+</g>
+<g stroke-width="3" fill="none">
+<path d="M250 106H400m-10 -7 10 7 -10 7M250 273H400m-10 -7 10 7 -10 7M640 106H792m-10 -7 10 7 -10 7M899 166V217m-7 -10 7 10 7 -10" stroke="#4ed8bf"/>
+<path d="M406 132H256m10 -7 -10 7 10 7M798 132H646m10 -7 -10 7 10 7M929 222V171m-7 10 7 -10 7 10" stroke="#ffb562"/>
+<path d="M431 166V222" stroke="#98bacf" stroke-dasharray="5 5"/>
+</g>
+<g fill="#cfdfec" font-size="16">
+<text x="287" y="89">ESP-NOW</text><text x="287" y="256">ESP-NOW</text><text x="670" y="89">Wi-Fi / HTTP</text><text x="447" y="200">Heartbeat every 2 s</text>
+<circle cx="40" cy="365" r="6" fill="#4ed8bf"/><text x="57" y="371">Readings every 20 s</text>
+<circle cx="306" cy="365" r="6" fill="#ffb562"/><text x="323" y="371">Fan commands</text>
+<text x="621" y="371" fill="#98bacf">Only the active gateway connects to the API.</text>
+</g></g></svg>
