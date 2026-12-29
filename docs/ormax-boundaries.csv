@@ -1,0 +1,5 @@
+temperature_c,occupancy,rule_level,ormax_level,agreement
+24.999,0,OFF,MEDIUM,no
+25.000,0,MEDIUM,MEDIUM,yes
+29.999,0,MEDIUM,HIGH,no
+30.000,0,HIGH,HIGH,yes
