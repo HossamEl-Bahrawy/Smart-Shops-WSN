@@ -1,0 +1,10 @@
+parameter,value_ms,notes
+Telemetry interval,20000,Base period for each node
+Shop 1 offset,0,Transmission stagger
+Shop 2 offset,100,Transmission stagger
+Shop 3 offset,200,Transmission stagger
+Node ACK timeout,3000,One initial attempt and up to three retries
+Node offline timeout,60000,Gateway tracks each shop independently
+HTTP retry interval,5000,Queued requests
+Control poll interval,5000,Gateway checks for pending commands
+Control dispatch timeout,3000,One initial attempt and up to two retries
