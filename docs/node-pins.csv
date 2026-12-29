@@ -1,0 +1,7 @@
+function,gpio,interface,sampling_or_setting
+DHT11,4,Single-wire digital,Every 2 s with last valid pair cached
+IR beam 1,12,Active-low digital with pull-up,300 ms debounce
+IR beam 2,13,Active-low digital with pull-up,300 ms debounce
+ACS712-20A,1,ADC1_CH0 via voltage divider,64-sample mean every 1.5 s
+MQ-135 (Shop 1 only),2,ADC1_CH1 via voltage divider,Every 5 s after 180 s warm-up
+Fan driver (confirm pin on board),7,LEDC PWM to MOSFET,25 kHz at 10-bit resolution
