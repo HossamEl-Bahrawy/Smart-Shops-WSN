@@ -1,0 +1,4 @@
+level,setting,pwm_duty_10bit,behavior
+0,Off,0,Default on boot
+1,Medium,675,Shops 1 and 3 start from rest with 600 ms at full duty
+2,High,1023,Full duty
