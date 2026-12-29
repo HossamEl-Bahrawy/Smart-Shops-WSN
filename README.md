@@ -1,36 +1,38 @@
-# Smart Wireless Energy & Air Quality Management System
+# Smart Shops · Wireless Energy and Air Quality Monitoring
 
-![ESP32-S3, ESP-NOW, C++, Python 3.12, Flask and SQLite](docs/figures/stack.svg)
+**Two people are in the café. It’s 24 °C and the fan is off. A third person walks in. Should the fan start?**
 
-We built a café, a salon and an art gallery on one tabletop at Benha National University. Each doorway has two infrared beams. Break them in one order and the shop gains a customer. Walk back through and the count drops.
+Our controller recommends medium speed. If the café fills up to six people, it recommends high, even at the same temperature. We built a miniature café, salon and art gallery to see how occupancy, ventilation and electrical load change together.
 
-We wanted to see what happens to a shop’s electrical load as people come and go. Each shop reports its current draw, temperature, humidity and occupancy to a shared dashboard. We also fitted one shop with a gas sensor and gave all three a fan.
-
-[Watch the 1:43 preview](https://raw.githubusercontent.com/HossamEl-Bahrawy/Smart-Shops-WSN/main/docs/city-preview.mp4) · [Try the dashboard](#getting-started) · [See the results](#results-and-validation) · [Read the paper](docs/manuscript.pdf)
+[Watch the 1:43 video](https://raw.githubusercontent.com/HossamEl-Bahrawy/Smart-Shops-WSN/main/docs/city-preview.mp4) · [Try the dashboard without hardware](#getting-started) · [Explore the boards](#hardware-and-pcb-design) · [Read the paper](docs/manuscript.pdf)
 
 ![The three shops around the roundabout, with the gateway station on the left](docs/city.jpeg)
 
-## The prototype
+![ESP32-S3, ESP-NOW, C++, Python 3.12, Flask and SQLite](docs/figures/stack.svg)
+
+## From the doorway to the dashboard
+
+Look closely at the entrances. Each has two infrared beams. The order in which someone breaks them tells the ESP32-S3 whether to add a customer or subtract one. Every 20 seconds, each shop sends its count, current draw, temperature and humidity to the gateways. Shop 1 also reports a gas sensor reading.
 
 | Glamour · Salon | Nova · Café | Art gallery | Gateway station |
 |:---:|:---:|:---:|:---:|
 | ![Salon](docs/figures/glamour.jpeg) | ![Café](docs/figures/nova.jpeg) | ![Gallery](docs/figures/gallery.jpeg) | ![Gateway station](docs/figures/gateway.jpeg) |
 
-### Key features
+![The Flask dashboard in demo mode](docs/dashboard.png)
 
-- **Occupancy and load.** Compare the current trace with the number of people inside each shop. An empty shop drawing current is worth checking, even if the explanation turns out to be a fan left running.
-- **Ventilation.** See the recommended fan level for each shop, send a manual command and follow its status through the gateway.
-- **Network health.** Track when each node last checked in and see which readings are missing or stale.
+We built the dashboard around a question we could check after closing time. **When the last customer leaves, does the current drop?** Open a shop to compare the occupancy and current traces, then check the fan history. A load that stays high gives us a reason to investigate.
+
+**DEMO** generates readings in the browser. **REAL DATA** shows packets received by Flask. A fan acknowledgement tells us what the firmware applied. We would need a tachometer to confirm the actual speed.
 
 ## System architecture
 
 ![Three ESP32-S3 nodes send readings to both gateways. The active gateway forwards them to Flask and carries fan commands back to the shops.](docs/figures/network.svg)
 
-Both gateways acknowledge incoming readings. Only the active gateway forwards them to Flask and polls for fan commands. The standby keeps the latest packet from each shop and listens for a heartbeat every two seconds. The firmware sets a 15-second timeout for a missing heartbeat.
+Both gateways acknowledge readings from the shops. Only the active one forwards them to Flask and polls for commands. The standby caches the latest reading from each shop. It expects a heartbeat every two seconds and uses a 15-second timeout to detect a possible failure.
 
 ## Hardware and PCB design
 
-We made two versions of the sensor board. The Shop 1 board has a circular footprint for the MQ-135. We left it off the boards for Shops 2 and 3. Both versions run the same sketch, with a different shop ID for each board.
+The circular footprint on the upper board is for the MQ-135 gas sensor. We left it off the boards for Shops 2 and 3. All three run the same firmware with a different shop ID.
 
 | PCB layout and 3D render | Assembled boards |
 |:---:|:---:|
@@ -50,17 +52,15 @@ The MQ-135 gives us a relative signal. We have no calibration for individual gas
 
 ## Wireless communication
 
-The three nodes send a packet every 20 seconds. We staggered their transmissions by 0, 100 and 200 ms to keep them from starting together.
+We offset the three transmissions by 0, 100 and 200 ms so the nodes don’t all send at once.
 
-A successful radio send tells the node that a packet arrived at the radio layer. To confirm that the gateway accepted the reading, the node waits for an acknowledgement with the same shop ID and sequence number. If it hears nothing for three seconds, it retries up to three times with that same number. The gateway uses the number to spot duplicates.
+What happens if the gateway receives a packet but the acknowledgement gets lost? After three seconds, the node sends the same shop ID and sequence number again. It can retry up to three times. Keeping that number unchanged lets the gateway recognise a duplicate.
 
 [Packet fields](docs/telemetry.csv) · [Network timing](docs/network-timing.csv) · [Gateway firmware](CentralGateway/)
 
 ## Fan control and machine learning
 
-At 24 °C the controller recommends leaving the fan off while there are two customers in the shop. When a third person walks in, it recommends medium. At six people, it recommends high even if the temperature stays the same.
-
-The [fan controller](backend/fan_logic.py) checks the following rules in order when both inputs are valid.
+The [controller](backend/fan_logic.py) starts in recommendation mode. It checks the rules in order using the temperature and validated occupancy from the same shop.
 
 | Condition | Fan level |
 | --- | --- |
@@ -68,26 +68,26 @@ The [fan controller](backend/fan_logic.py) checks the following rules in order w
 | Temperature < 25 °C and occupancy ≤ 2 | Off |
 | All other valid combinations | Medium |
 
-### Where OrMax disagreed
+The [fan driver](docs/fan-levels.csv) has a small detail that matters at startup. On Shops 1 and 3, a fan starting from rest at medium gets 600 ms at full duty before settling at about 66%.
 
-We trained [OrMax](ormax_fan/) on labels generated by those rules. It runs beside the controller and logs its prediction without sending commands.
+### Why we tested 24.999 °C
 
-On a grid of **5,611 temperature and occupancy combinations**, the model matched every label. Then we held occupancy at zero and reduced the temperature step from 0.1 °C to 0.001 °C. We found **102 disagreements** just below the two switching points. At 24.999 °C, for example, OrMax had already switched to medium while the rule still said off.
+We trained [OrMax](ormax_fan/) on the output of the rules above. It logs its predictions alongside the controller without sending commands.
+
+The first test gave us **5,611 matches in 5,611 cases**. We had sampled temperatures in 0.1 °C steps, so we took a closer look at the two switching points.
+
+With the shop empty, we swept from 19 to 37 °C in steps of 0.001 °C. This time we found **102 disagreements**. At 24.999 °C the rule still said off, but OrMax had already moved to medium. We kept the rules in control.
+
+[Compare the boundary cases](docs/ormax-boundaries.csv) · [Inspect the validation data](reports/ormax_validation_results.json)
 
 <details>
 <summary>See the two switching points and the disagreement bands</summary>
 
 ![OrMax switches slightly earlier than the rule at both thresholds](docs/figures/ormax.png)
 
-The fine scan covered 19–37 °C. We found 54 disagreements below 25 °C and 48 below 30 °C. This was a numerical comparison with generated labels. It tells us how closely the model follows the rules, without measuring ventilation quality or energy savings.
+Of the 102 differences, 54 fell just below 25 °C and 48 just below 30 °C. This numerical test measures how closely the model follows the rules. It cannot tell us how much energy the shops would save.
 
 </details>
-
-## Dashboard
-
-![The Flask dashboard in demo mode](docs/dashboard.png)
-
-Start with the three-shop overview, then open a shop to compare its occupancy, current and fan history. **DEMO** generates readings in the browser. **REAL DATA** shows what Flask has received from the gateway. The fan status reflects the software response. The boards have no tachometer to confirm rotation.
 
 ## Results and validation
 
@@ -156,9 +156,9 @@ The [Python simulator](simulator/run_simulation.py) exercises the processing log
 
 Mohamed Hisham, Jihad Yasser, Mohamed Alaa, Malak Ikramy, Hossam Ahmed, Shahd Khaled and Mahmoud Mohamed
 
-| [<img src="https://avatars.githubusercontent.com/u/215701899?s=120" width="54" alt="Mohamed Hisham">](https://github.com/MohamedElsadek3) | [<img src="https://avatars.githubusercontent.com/u/295400700?s=120" width="54" alt="Mohamed Alaa">](https://github.com/MohamedAlaaCommAI) | [<img src="https://avatars.githubusercontent.com/u/226555689?s=120" width="54" alt="Hossam Ahmed">](https://github.com/HossamEl-Bahrawy) | [<img src="https://avatars.githubusercontent.com/u/219504682?s=120" width="54" alt="Shahd Khaled">](https://github.com/Shahd-Khaled281) |
-|:---:|:---:|:---:|:---:|
-| [Mohamed Hisham](https://github.com/MohamedElsadek3) | [Mohamed Alaa](https://github.com/MohamedAlaaCommAI) | [Hossam Ahmed](https://github.com/HossamEl-Bahrawy) | [Shahd Khaled](https://github.com/Shahd-Khaled281) |
+| [<img src="https://avatars.githubusercontent.com/u/215701899?s=120" width="60" alt="Mohamed Hisham">](https://github.com/MohamedElsadek3) | [<img src="https://avatars.githubusercontent.com/u/295545257?s=120" width="60" alt="Jihad Yasser">](https://github.com/JihadYasserr) | [<img src="https://avatars.githubusercontent.com/u/295400700?s=120" width="60" alt="Mohamed Alaa">](https://github.com/MohamedAlaaCommAI) | [<img src="https://avatars.githubusercontent.com/u/226555689?s=120" width="60" alt="Hossam Ahmed">](https://github.com/HossamEl-Bahrawy) | [<img src="https://avatars.githubusercontent.com/u/219504682?s=120" width="60" alt="Shahd Khaled">](https://github.com/Shahd-Khaled281) | [<img src="https://avatars.githubusercontent.com/u/261717791?s=120" width="60" alt="Mahmoud Mohamed">](https://github.com/mahmoudmohamedd1) |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| [Mohamed Hisham](https://github.com/MohamedElsadek3) | [Jihad Yasser](https://github.com/JihadYasserr) | [Mohamed Alaa](https://github.com/MohamedAlaaCommAI) | [Hossam Ahmed](https://github.com/HossamEl-Bahrawy) | [Shahd Khaled](https://github.com/Shahd-Khaled281) | [Mahmoud Mohamed](https://github.com/mahmoudmohamedd1) |
 
 Supervised by **Dr. Shimaa Yousry**<br>
 Communication Systems Engineering · Faculty of Engineering · Benha National University
