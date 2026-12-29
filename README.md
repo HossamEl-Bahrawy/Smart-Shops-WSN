@@ -59,6 +59,9 @@ The [controller](backend/fan_logic.py) starts in recommendation mode. The [OrMax
 
 ## Connect the hardware
 
+Quick references from our [manuscript](docs/manuscript.pdf) · [Node pins](docs/node-pins.csv) · [Telemetry fields](docs/telemetry.csv) · [Network timing](docs/network-timing.csv)
+
+
 1. Select **ESP32S3 Dev Module** in Arduino IDE. Install ArduinoJson, DHT sensor library and Adafruit Unified Sensor.
 2. In both [ShopNode](ShopNode/) and [CentralGateway](CentralGateway/), copy `WifiSecrets.h.example` to `WifiSecrets.h` locally and enter the same network credentials. Git ignores the local copies.
 3. In [NodeConfig.h](ShopNode/NodeConfig.h), set the two gateway MAC addresses and flash a different `SHOP_ID` (1, 2 or 3) to each node. Check the pin assignments and calibrate the current sensors for your boards.
@@ -92,7 +95,7 @@ These checks ran on a development computer. They cover software behavior and com
 
 ## Team
 
-Mohamed Hisham, Jihad Yasser, Mohamed Alaa, Malak Ikramy, Hossam Ahmed, Shahd Khaled and Mahmoud Mohamed
+[Mohamed Hisham](https://github.com/MohamedElsadek3), Jihad Yasser, [Mohamed Alaa](https://github.com/MohamedAlaaCommAI), Malak Ikramy, Hossam Ahmed, [Shahd Khaled](https://github.com/Shahd-Khaled281) and Mahmoud Mohamed
 
 Communication Systems Engineering · Faculty of Engineering · Benha National University  
 Supervised by Dr. Shimaa Yousry
