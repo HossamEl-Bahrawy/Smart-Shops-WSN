@@ -1,0 +1,37 @@
+# --- Local secrets: NEVER commit these ---
+WifiSecrets.h
+backend/.env
+backend/venv/
+venv/
+*.env
+!*.env.example
+
+# --- Python runtime artifacts ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Local databases (created at runtime; do not ship data) ---
+*.db
+*.sqlite3
+
+# --- Build artifacts ---
+build_cache/
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.partitions.bin
+*.bootloader.bin
+
+# --- IDE ---
+.vscode/
+.idea/
+
+.venv/
+logs/
+simulator/output/
+*.db-*
+.env
+*.log

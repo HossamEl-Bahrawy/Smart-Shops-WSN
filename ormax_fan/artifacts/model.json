@@ -1,0 +1,85 @@
+{
+  "format": "ormax-fan/1",
+  "structure": "ormax_uniform",
+  "model": {
+    "K": 3,
+    "lapse": true,
+    "shared_scale": false,
+    "channel": "uniform",
+    "center": [
+      27.0,
+      6.0
+    ],
+    "scale": [
+      4.0,
+      6.0
+    ],
+    "params": [
+      -0.513597029926256,
+      0.22429117672672974,
+      -6.173654729329435,
+      -0.5832198111747607,
+      -0.6878442876291184,
+      -4.7336725846597965,
+      -8.0169533332076
+    ]
+  },
+  "levels": {
+    "0": "OFF",
+    "1": "MEDIUM",
+    "2": "HIGH"
+  },
+  "pwm": [
+    0,
+    675,
+    1023
+  ],
+  "control": {
+    "cost_under": 1.0,
+    "cost_over": 1.0,
+    "lam": 0.6,
+    "alpha": 1.0,
+    "min_dwell": 0,
+    "noise_sd": [
+      0.3,
+      0.0
+    ]
+  },
+  "training": {
+    "rows": 7200,
+    "unique_inputs": 2308,
+    "temperature_range": [
+      19.0,
+      37.0
+    ],
+    "customers_range": [
+      0,
+      30
+    ],
+    "data_sha256": "c66efaa450372cf0d79afdca1737a1dce3c4053c5682c854bc0ad5fc60334364",
+    "holdout_rows": 1577,
+    "holdout_accuracy": 1.0,
+    "structure_posterior": {
+      "ormax_uniform": 0.5863369383417432,
+      "ormax_adjacent": 0.41366306165825695,
+      "ordinal_logit": 0.0
+    },
+    "numpy": "2.5.3",
+    "python": "3.13.18"
+  },
+  "thresholds": {
+    "temperature_C": [
+      24.945611880294976,
+      29.951353301227716
+    ],
+    "customers": [
+      2.500681132951436,
+      5.516632067413482
+    ],
+    "softness": [
+      0.009915008706665434,
+      0.05276468717979099
+    ],
+    "slip_rate": 0.00016485730395698894
+  }
+}

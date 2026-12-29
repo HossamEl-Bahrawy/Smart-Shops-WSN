@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Smart Shops · Operations Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+
+  <div class="app-shell" id="appShell">
+    <!-- ======================= Sidebar ======================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#/overview" aria-label="Smart Shops dashboard home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>Smart Shops</strong><small>WSN OPERATIONS</small></span>
+      </a>
+
+      <div class="side-caption">MONITORING</div>
+      <nav class="nav-list" id="navList" aria-label="Dashboard pages">
+        <a class="nav-link" data-route="overview" href="#/overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="11" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="2.5" y="11" width="6.5" height="6.5" rx="1.6"/><rect x="11" y="11" width="6.5" height="6.5" rx="1.6"/></svg>
+          </span><span class="nav-text">Global Overview</span>
+        </a>
+        <a class="nav-link" data-route="shop" href="#/shop/1">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3 7.2 4.4 3h11.2L17 7.2M3 7.2h14M3 7.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7.2M7.5 17v-4.6h5V17"/></svg>
+          </span><span class="nav-text">Branch Details</span>
+        </a>
+        <a class="nav-link" data-route="analytics" href="#/analytics">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3 17V3M3 17h14M6.5 13.5l3-4 2.6 2.2 4-5.2"/></svg>
+          </span><span class="nav-text">Analytics &amp; Energy</span>
+        </a>
+        <a class="nav-link" data-route="alerts" href="#/alerts">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M10 3.2a5 5 0 0 1 5 5c0 3.1.8 4.6 1.6 5.6.4.5 0 1.2-.7 1.2H4.1c-.7 0-1.1-.7-.7-1.2.8-1 1.6-2.5 1.6-5.6a5 5 0 0 1 5-5ZM8.2 17.2a1.9 1.9 0 0 0 3.6 0"/></svg>
+          </span><span class="nav-text">Alerts Center</span><span class="nav-badge" id="navAlertBadge" hidden>0</span>
+        </a>
+        <a class="nav-link" data-route="devices" href="#/devices">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.8v2.6M10 14.6v2.6M2.8 10h2.6M14.6 10h2.6M4.9 4.9l1.8 1.8M13.3 13.3l1.8 1.8M15.1 4.9l-1.8 1.8M6.7 13.3l-1.8 1.8"/></svg>
+          </span><span class="nav-text">Devices &amp; Fan Control</span>
+        </a>
+        <a class="nav-link" data-route="health" href="#/health">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3 10.8 6.2 6l3 6.4L11.6 8l1.7 2.8H17"/></svg>
+          </span><span class="nav-text">System &amp; Network Health</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-caption">DATA SOURCE</div>
+        <div class="source-pill" id="sourcePill">
+          <span class="status-dot neutral" id="sourceDot"></span>
+          <span><strong id="sourceState">Checking</strong><small id="sourceDetail">data source</small></span>
+        </div>
+        <a class="legacy-link" href="/dashboard/legacy">Pre-upgrade dashboard (legacy)</a>
+        <p class="sidebar-footnote">Three-shop ESP-NOW WSN · Flask backend · SQLite telemetry.</p>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <!-- ======================= Main ======================= -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        </button>
+
+        <div class="topbar-crumb">
+          <span class="crumb-eyebrow" id="crumbEyebrow">MONITORING</span>
+          <h1 class="crumb-title" id="crumbTitle">Global Overview</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="service-chip" id="apiChip" role="status">
+            <span class="status-dot neutral" id="apiDot"></span><span id="apiChipText">Checking API</span>
+          </div>
+          <button class="mode-chip demo-off" id="modeChip" type="button"
+                  aria-pressed="false"
+                  title="Toggle between live backend data (REAL) and in-browser simulation (DEMO)">
+            <span class="mode-dot" aria-hidden="true"></span><span id="modeChipText">REAL DATA</span>
+          </button>
+          <div class="clock-block"><span class="clock-label">LOCAL</span><time id="clock">—</time></div>
+        </div>
+      </header>
+
+      <!-- Persistent DEMO MODE indicator -->
+      <div id="demoBanner" class="demo-banner" hidden>
+        <span class="demo-pulse" aria-hidden="true"></span>
+        <strong>DEMO MODE — SIMULATED DATA — NOT REAL SENSOR READINGS</strong>
+        <span class="demo-banner-sub">All readings, alerts, states and command results on every page are generated in your browser. Nothing reaches the backend, the database or any hardware.</span>
+        <button class="text-button demo-exit" id="demoExit" type="button">Exit demo</button>
+      </div>
+
+      <div id="globalError" class="notice notice-error" role="alert" hidden></div>
+
+      <main class="page-content" id="pageContent" tabindex="-1">
+        <!-- Pages are rendered here by the hash router -->
+        <section class="page-boot">
+          <div class="skeleton-block" style="height:120px"></div>
+          <div class="skeleton-block" style="height:220px"></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Smart Shops WSN · Phase 2 final integrated dashboard</span>
+        <span id="footerMeta">REAL mode: Flask APIs + SSE push with polling fallback · DEMO MODE is browser-local simulation</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Demo controls slide-over -->
+  <div class="demo-panel-scrim" id="demoPanelScrim" hidden></div>
+  <aside class="demo-panel" id="demoPanel" aria-label="Simulation controls" hidden>
+    <div class="demo-panel-head">
+      <h2>Simulation controls</h2>
+      <button class="icon-button" id="demoPanelClose" type="button" aria-label="Close simulation controls">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <p class="demo-panel-note">Controls affect <strong>only the in-browser simulation</strong>. REAL mode data, the backend database and hardware command paths are never touched.</p>
+
+    <div class="demo-panel-section">
+      <div class="demo-state-row">
+        <span>Simulation state</span>
+        <span class="sim-state-badge" id="simStateBadge">STOPPED</span>
+      </div>
+      <div class="sim-buttons">
+        <button class="primary-button" id="simStart" type="button">Start</button>
+        <button class="secondary-button" id="simPause" type="button" disabled>Pause</button>
+        <button class="secondary-button" id="simResume" type="button" disabled>Resume</button>
+        <button class="secondary-button danger" id="simReset" type="button">Reset</button>
+      </div>
+      <p class="demo-panel-hint">Tick every 2.5 s · bounded history of 120 readings per shop · Reset re-seeds values, clears history/alerts/counters and returns the scenario to Normal while keeping the current run state.</p>
+    </div>
+
+    <div class="demo-panel-section">
+      <label class="demo-panel-label" for="scenarioSelect">Test scenario</label>
+      <select id="scenarioSelect">
+        <option value="normal">Normal — all readings valid</option>
+        <option value="missing_field">Missing reading — humidity absent (Shop 2)</option>
+        <option value="invalid_value">Invalid reading — negative current (Shop 3)</option>
+        <option value="stale">Stale data — timestamps frozen (Shop 3)</option>
+        <option value="offline">Simulated node offline (Shop 3)</option>
+        <option value="empty_history">Empty history — current cards only</option>
+        <option value="alerts">Simulated alert records</option>
+        <option value="pending_integration">Pending integrations — Smart Logic &amp; fan command</option>
+      </select>
+      <p class="demo-panel-hint" id="scenarioHint">Injects the selected condition into the simulated stream so each UI state can be inspected without hardware.</p>
+    </div>
+
+    <div class="demo-panel-section">
+      <div class="demo-state-row"><span>Simulated ticks</span><span class="mono" id="simTickCount">0</span></div>
+      <div class="demo-state-row"><span>Simulated readings stored</span><span class="mono" id="simReadingCount">0</span></div>
+      <div class="demo-state-row"><span>Isolation</span><span class="sim-isolated">browser-local · no writes</span></div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="{{ url_for('static', filename='dashboard/app.js') }}"></script>
+</body>
+</html>

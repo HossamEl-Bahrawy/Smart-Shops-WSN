@@ -1,0 +1,388 @@
+{
+  "all_passed": true,
+  "checks": {
+    "api_integration": "pass (test_ormax_module3_api.py)",
+    "exact_boundaries": "pass",
+    "nan_infinity_inputs": "pass (test_ormax_shadow.py)",
+    "out_of_range_flags": "pass (test_ormax_shadow.py)",
+    "per_shop_isolation": "pass (test_ormax_shadow.py)",
+    "persistence_restart_recovery": "pass (test_ormax_shadow.py)",
+    "precision_boundary_mismatches_detected": "pass (expected, kept visible)",
+    "probability_validity": "pass",
+    "promotion_rejection_when_blocked": "pass (test_ormax_shadow.py)",
+    "shadow_primary_configuration": "pass (test_ormax_shadow.py)",
+    "supported_grid_5611": "pass",
+    "unavailable_states": "pass (test_ormax_shadow.py)",
+    "zero_command_outbox_writes": "pass (test_ormax_shadow.py, test_ormax_module3_api.py)"
+  },
+  "recorded_at": 1798570782,
+  "recorded_by": "backend/tests/test_ormax_validation_record.py",
+  "static": {
+    "exact_boundaries": {
+      "pass": true,
+      "rows": [
+        {
+          "agree": true,
+          "baseline": "MEDIUM",
+          "customers": 0,
+          "ormax": "MEDIUM",
+          "temperature_c": 25.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 0,
+          "ormax": "HIGH",
+          "temperature_c": 30.0
+        },
+        {
+          "agree": true,
+          "baseline": "OFF",
+          "customers": 2,
+          "ormax": "OFF",
+          "temperature_c": 22.0
+        },
+        {
+          "agree": true,
+          "baseline": "MEDIUM",
+          "customers": 3,
+          "ormax": "MEDIUM",
+          "temperature_c": 22.0
+        },
+        {
+          "agree": true,
+          "baseline": "MEDIUM",
+          "customers": 5,
+          "ormax": "MEDIUM",
+          "temperature_c": 26.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 6,
+          "ormax": "HIGH",
+          "temperature_c": 26.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 2,
+          "ormax": "HIGH",
+          "temperature_c": 31.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 6,
+          "ormax": "HIGH",
+          "temperature_c": 24.0
+        },
+        {
+          "agree": true,
+          "baseline": "OFF",
+          "customers": 2,
+          "ormax": "OFF",
+          "temperature_c": 24.0
+        },
+        {
+          "agree": true,
+          "baseline": "MEDIUM",
+          "customers": 0,
+          "ormax": "MEDIUM",
+          "temperature_c": 29.9
+        },
+        {
+          "agree": true,
+          "baseline": "OFF",
+          "customers": 0,
+          "ormax": "OFF",
+          "temperature_c": 24.9
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 6,
+          "ormax": "HIGH",
+          "temperature_c": 19.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 30,
+          "ormax": "HIGH",
+          "temperature_c": 37.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 0,
+          "ormax": "HIGH",
+          "temperature_c": 37.0
+        }
+      ]
+    },
+    "grid": {
+      "agreements": 5611,
+      "interpretation": "agreement with the generated rule on the 0.1 \u00b0C training grid only \u2014 NOT proof of agreement for every decimal temperature",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "n": 5611,
+      "pass": true
+    },
+    "precision_boundaries": {
+      "exact_rows_agree": true,
+      "known_mismatches_detected": true,
+      "near_band_mismatch_count": 102,
+      "near_band_mismatch_temperatures": [
+        24.946,
+        24.947,
+        24.948,
+        24.949,
+        24.95,
+        24.951,
+        24.952,
+        24.953,
+        24.954,
+        24.955,
+        24.956,
+        24.957,
+        24.958,
+        24.959,
+        24.96,
+        24.961,
+        24.962,
+        24.963,
+        24.964,
+        24.965,
+        24.966,
+        24.967,
+        24.968,
+        24.969,
+        24.97,
+        24.971,
+        24.972,
+        24.973,
+        24.974,
+        24.975,
+        24.976,
+        24.977,
+        24.978,
+        24.979,
+        24.98,
+        24.981,
+        24.982,
+        24.983,
+        24.984,
+        24.985,
+        24.986,
+        24.987,
+        24.988,
+        24.989,
+        24.99,
+        24.991,
+        24.992,
+        24.993,
+        24.994,
+        24.995,
+        24.996,
+        24.997,
+        24.998,
+        24.999,
+        29.952,
+        29.953,
+        29.954,
+        29.955,
+        29.956,
+        29.957,
+        29.958,
+        29.959,
+        29.96,
+        29.961,
+        29.962,
+        29.963,
+        29.964,
+        29.965,
+        29.966,
+        29.967,
+        29.968,
+        29.969,
+        29.97,
+        29.971,
+        29.972,
+        29.973,
+        29.974,
+        29.975,
+        29.976,
+        29.977,
+        29.978,
+        29.979,
+        29.98,
+        29.981,
+        29.982,
+        29.983,
+        29.984,
+        29.985,
+        29.986,
+        29.987,
+        29.988,
+        29.989,
+        29.99,
+        29.991,
+        29.992,
+        29.993,
+        29.994,
+        29.995,
+        29.996,
+        29.997,
+        29.998,
+        29.999
+      ],
+      "note": "these disagreements are a real behavioural difference vs the authoritative baseline inside ~55 m\u00b0C bands below the exact 25/30 \u00b0C thresholds; they block promotion until the owner accepts them via WSN_ORMAX_ACCEPT_PRECISION_LIMITATION",
+      "rows": [
+        {
+          "agree": false,
+          "baseline": "OFF",
+          "customers": 0,
+          "documented_baseline": "OFF",
+          "documented_ormax": "MEDIUM",
+          "matches_documentation": true,
+          "ormax": "MEDIUM",
+          "temperature_c": 24.999
+        },
+        {
+          "agree": false,
+          "baseline": "MEDIUM",
+          "customers": 0,
+          "documented_baseline": "MEDIUM",
+          "documented_ormax": "HIGH",
+          "matches_documentation": true,
+          "ormax": "HIGH",
+          "temperature_c": 29.999
+        },
+        {
+          "agree": true,
+          "baseline": "MEDIUM",
+          "customers": 0,
+          "documented_baseline": "MEDIUM",
+          "documented_ormax": "verify",
+          "matches_documentation": false,
+          "ormax": "MEDIUM",
+          "temperature_c": 25.0
+        },
+        {
+          "agree": true,
+          "baseline": "HIGH",
+          "customers": 0,
+          "documented_baseline": "HIGH",
+          "documented_ormax": "verify",
+          "matches_documentation": false,
+          "ormax": "HIGH",
+          "temperature_c": 30.0
+        }
+      ]
+    },
+    "probabilities": {
+      "pass": true,
+      "rows": [
+        {
+          "customers": 0,
+          "level": 0,
+          "ok": true,
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 19.0
+        },
+        {
+          "customers": 0,
+          "level": 1,
+          "ok": true,
+          "probabilities": [
+            0.004566,
+            0.995434,
+            0.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 24.999
+        },
+        {
+          "customers": 0,
+          "level": 1,
+          "ok": true,
+          "probabilities": [
+            0.00413,
+            0.99587,
+            0.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 25.0
+        },
+        {
+          "customers": 0,
+          "level": 2,
+          "ok": true,
+          "probabilities": [
+            0.0,
+            0.008118,
+            0.991882
+          ],
+          "sum": 1.0,
+          "temperature_c": 29.999
+        },
+        {
+          "customers": 0,
+          "level": 2,
+          "ok": true,
+          "probabilities": [
+            0.0,
+            0.007345,
+            0.992655
+          ],
+          "sum": 1.0,
+          "temperature_c": 30.0
+        },
+        {
+          "customers": 3,
+          "level": 1,
+          "ok": true,
+          "probabilities": [
+            7.8e-05,
+            0.999922,
+            0.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 22.0
+        },
+        {
+          "customers": 30,
+          "level": 2,
+          "ok": true,
+          "probabilities": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 37.0
+        },
+        {
+          "customers": 4,
+          "level": 1,
+          "ok": true,
+          "probabilities": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "sum": 1.0,
+          "temperature_c": 26.5
+        }
+      ]
+    },
+    "structural_pass": true
+  },
+  "suite_note": "database-level guarantees (persistence, restart recovery, per-shop isolation, unavailable-state behaviour, zero command/outbox writes) are verified by test_ormax_shadow.py and test_ormax_module3_api.py in the same suite run; the aggregate suite verdict is the pytest exit code"
+}

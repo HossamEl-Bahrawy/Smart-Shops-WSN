@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202D3A">
+  <title>Smart Shops · Network Operations Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard_legacy.css') }}">
+  <script src="{{ url_for('static', filename='dashboard_legacy.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="/dashboard" aria-label="Smart Shops dashboard home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>Smart Shops</strong><small>NETWORK SYSTEMS</small></span>
+      </a>
+      <div class="side-caption">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview"><span class="nav-icon" aria-hidden="true">◫</span>Overview</a>
+        <a class="nav-link" href="#telemetry"><span class="nav-icon" aria-hidden="true">⌁</span>Telemetry</a>
+        <a class="nav-link" href="#actuation"><span class="nav-icon" aria-hidden="true">◉</span>Fan control</a>
+        <a class="nav-link" href="#activity"><span class="nav-icon" aria-hidden="true">≡</span>Command activity</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="side-caption">SERVICE</div>
+        <div class="service-indicator"><span id="sidebarServiceDot" class="status-dot neutral"></span><span><strong id="sidebarServiceState">Checking API</strong><small id="sidebarServiceDetail">Flask service health</small></span></div>
+        <div class="sidebar-footnote">Readings and commands from the project’s SQLite-backed backend.</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header" id="overview">
+        <div>
+          <div class="eyebrow">OPERATIONS / OVERVIEW</div>
+          <h1>Network Operations Center</h1>
+          <p class="page-subtitle">Telemetry, service freshness and fan-control lifecycle across three shops.</p>
+        </div>
+        <div class="header-right">
+          <div class="service-chip" id="apiChip"><span class="status-dot neutral"></span><span>Checking API</span></div>
+          <div class="clock-block"><span class="clock-label">LOCAL TIME</span><time id="clock">—</time></div>
+        </div>
+      </header>
+
+      <div id="globalError" class="notice notice-error" role="alert" hidden></div>
+      <div id="globalInfo" class="notice notice-info" role="status" hidden></div>
+
+      <section class="shop-section" aria-labelledby="shopsHeading">
+        <div class="section-heading compact-heading"><div><div class="eyebrow">SHOP NETWORK</div><h2 id="shopsHeading">Select a shop</h2></div><span class="refresh-note" id="lastRefresh">Waiting for first refresh</span></div>
+        <div class="shop-tabs" id="shopTabs" role="group" aria-label="Select shop">
+          <button class="shop-tab active" type="button" data-shop="1" aria-pressed="true"><span class="tab-number">01</span><span class="tab-copy"><strong>Shop 1</strong><small>Checking data…</small></span><span class="status-dot neutral"></span></button>
+          <button class="shop-tab" type="button" data-shop="2" aria-pressed="false"><span class="tab-number">02</span><span class="tab-copy"><strong>Shop 2</strong><small>Checking data…</small></span><span class="status-dot neutral"></span></button>
+          <button class="shop-tab" type="button" data-shop="3" aria-pressed="false"><span class="tab-number">03</span><span class="tab-copy"><strong>Shop 3</strong><small>Checking data…</small></span><span class="status-dot neutral"></span></button>
+        </div>
+        <div class="node-strip" id="nodeStrip">
+          <span class="status-dot neutral"></span><strong id="nodeHeadline">Waiting for telemetry</strong><span class="separator">/</span><span id="nodeDetail">No data loaded yet</span><span class="strip-spacer"></span><span class="mono" id="readingReceived">LAST RECEIVED —</span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="metrics" aria-label="Latest sensor readings">
+        <article class="metric-card"><div class="metric-label">Customers <span class="metric-glyph">↔</span></div><div class="metric-value" data-metric="customers">—</div><div class="metric-foot">Occupancy count</div></article>
+        <article class="metric-card"><div class="metric-label">Current <span class="metric-glyph">∿</span></div><div class="metric-value" data-metric="current_a">—</div><div class="metric-foot">Amperes (A)</div></article>
+        <article class="metric-card"><div class="metric-label">Power <span class="metric-glyph">ϟ</span></div><div class="metric-value" data-metric="power_w">—</div><div class="metric-foot">Watts (W)</div></article>
+        <article class="metric-card"><div class="metric-label">Temperature <span class="metric-glyph">℃</span></div><div class="metric-value" data-metric="temperature_c">—</div><div class="metric-foot">Degrees Celsius</div></article>
+        <article class="metric-card"><div class="metric-label">Humidity <span class="metric-glyph">◌</span></div><div class="metric-value" data-metric="humidity_pct">—</div><div class="metric-foot">Relative humidity (%)</div></article>
+        <article class="metric-card" id="mqMetric"><div class="metric-label">MQ-135 raw ADC <span class="metric-glyph">⌁</span></div><div class="metric-value" data-metric="mq135_raw_adc">—</div><div class="metric-foot" id="mqFoot">Raw sensor count · Shop 1 only</div></article>
+      </section>
+
+      <section class="dashboard-columns" id="telemetry">
+        <div class="column-main">
+          <article class="panel telemetry-panel">
+            <div class="panel-heading"><div><div class="eyebrow">MEASUREMENTS</div><h2>Telemetry history</h2><p>Recent readings stored by the backend. Gaps remain visible.</p></div><span class="panel-icon" aria-hidden="true">⌁</span></div>
+            <div class="chart-grid">
+              <div class="chart-card"><div class="chart-title"><div><strong>Power draw</strong><span>Watts (W)</span></div><span class="series-dot teal"></span></div><div class="chart-frame"><div class="chart-viz" id="powerChart" role="img" aria-label="Power draw history chart"></div><div class="chart-empty" hidden>No history available yet</div></div></div>
+              <div class="chart-card"><div class="chart-title"><div><strong>Temperature</strong><span>Degrees Celsius (°C)</span></div><span class="series-dot blue"></span></div><div class="chart-frame"><div class="chart-viz" id="temperatureChart" role="img" aria-label="Temperature history chart"></div><div class="chart-empty" hidden>No history available yet</div></div></div>
+              <div class="chart-card"><div class="chart-title"><div><strong>Customer count</strong><span>Occupancy count</span></div><span class="series-dot blue"></span></div><div class="chart-frame"><div class="chart-viz" id="customersChart" role="img" aria-label="Customer count history chart"></div><div class="chart-empty" hidden>No history available yet</div></div></div>
+              <div class="chart-card" id="mqChartCard"><div class="chart-title"><div><strong id="mqChartTitle">MQ-135 raw ADC</strong><span>Uncalibrated raw count</span></div><span class="series-dot teal"></span></div><div class="chart-frame"><div class="chart-viz" id="mqChart" role="img" aria-label="MQ-135 raw ADC history chart"></div><div class="chart-empty" hidden>No Shop 1 MQ-135 data available</div></div></div>
+            </div>
+            <div class="chart-footnote"><span class="info-mark" aria-hidden="true">i</span> Chart time uses backend receive time. Node timestamp 0 means the node clock was unsynchronized.</div>
+          </article>
+
+          <article class="panel" id="activity">
+            <div class="panel-heading"><div><div class="eyebrow">CONTROL PLANE</div><h2>Recent command activity</h2><p>Commands are not marked executed until the backend receives a node result.</p></div><span class="count-pill" id="commandCount">0 commands</span></div>
+            <div class="table-wrap">
+              <table class="activity-table">
+                <thead><tr><th>Command</th><th>Level</th><th>Status</th><th>Requested</th></tr></thead>
+                <tbody id="commandRows"><tr><td colspan="4" class="empty-cell">No commands recorded for this shop.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="empty-note" id="commandHint">Command history comes directly from the backend control API.</div>
+          </article>
+        </div>
+
+        <div class="column-side">
+          <article class="panel fan-panel" id="actuation">
+            <div class="panel-heading"><div><div class="eyebrow">ACTUATION</div><h2>Fan level</h2><p>Software-applied level, not measured RPM.</p></div><span class="panel-icon">◉</span></div>
+            <div id="demoBanner" class="demo-banner" hidden><span class="demo-dot"></span><div><strong>DEMO / SIMULATION — NOT LIVE HARDWARE</strong><small>Local preview only. No command or database writes.</small></div></div>
+            <div class="fan-visual-wrap">
+              <div class="fan-visual" id="fanVisual" data-level="unknown" aria-label="Fan visualisation, applied level unknown">
+                <svg viewBox="0 0 120 120" role="img" aria-labelledby="fanSvgTitle fanSvgDesc">
+                  <title id="fanSvgTitle">Fan level visualization</title><desc id="fanSvgDesc">A rotor whose motion represents the selected software fan level, not physical rotation.</desc>
+                  <circle cx="60" cy="60" r="53" class="fan-shell"/><circle cx="60" cy="60" r="43" class="fan-inner-ring"/>
+                  <g id="fanRotor" class="fan-rotor">
+                    <path class="fan-blade" d="M59 56 C46 43 43 30 50 23 C56 18 67 23 67 35 C67 43 63 50 62 57 Z"/>
+                    <path class="fan-blade" d="M59 56 C46 43 43 30 50 23 C56 18 67 23 67 35 C67 43 63 50 62 57 Z" transform="rotate(120 60 60)"/>
+                    <path class="fan-blade" d="M59 56 C46 43 43 30 50 23 C56 18 67 23 67 35 C67 43 63 50 62 57 Z" transform="rotate(240 60 60)"/>
+                    <circle cx="60" cy="60" r="8" class="fan-hub"/>
+                  </g>
+                  <circle cx="60" cy="60" r="3" class="fan-hub-core"/>
+                </svg>
+                <div class="fan-level-overlay"><strong id="fanLevelNumber">—</strong><span id="fanLevelWord">UNKNOWN</span></div>
+              </div>
+              <div class="fan-status-copy"><div class="fan-state-label" id="fanStateLabel">Unknown / not reported</div><div class="fan-state-source" id="fanStateSource">Waiting for backend state</div><div class="fan-level-scale" aria-label="Fan levels"><span>0 OFF</span><span>1 MED</span><span>2 HIGH</span></div></div>
+            </div>
+            <div class="fan-divider"></div>
+            <div class="control-block" id="liveControls">
+              <div class="control-heading"><strong>Manual command</strong><span class="control-tag">LIVE</span></div>
+              <p>Send a requested level through the existing control API. The rotor changes only after confirmation.</p>
+              <form id="fanCommandForm">
+                <label for="liveFanLevel">Requested fan level</label>
+                <div class="control-row"><select id="liveFanLevel" name="fan_level"><option value="0">0 — OFF</option><option value="1" selected>1 — MEDIUM</option><option value="2">2 — HIGH</option></select><button class="primary-button" id="sendCommand" type="submit">Send command <span aria-hidden="true">↗</span></button></div>
+              </form>
+              <div class="request-feedback" id="commandFeedback" role="status" aria-live="polite">No command sent from this dashboard session.</div>
+              <div class="pending-warning" id="pendingWarning" hidden>A command for this shop is still pending. Wait for its result before sending another.</div>
+            </div>
+            <div class="hardware-note"><span class="note-symbol" aria-hidden="true">!</span><span><strong>Hardware readiness unverified.</strong> Firmware has fan PWM support configured, but GPIO 7 is documented as a placeholder. Confirm wiring and observe the fan on physical hardware before relying on actuation.</span></div>
+            <div class="preview-entry"><div><strong>Review the animation</strong><span>Preview all three states without touching live hardware.</span></div><button class="secondary-button" id="openPreview" type="button">Open preview</button></div>
+            <div class="preview-controls" id="previewControls" hidden>
+              <div class="control-heading"><strong>Fan animation preview</strong><span class="demo-tag">DEMO ONLY</span></div>
+              <label for="previewFanLevel">Preview level</label>
+              <div class="control-row"><select id="previewFanLevel"><option value="0">0 — OFF</option><option value="1">1 — MEDIUM</option><option value="2">2 — HIGH</option></select><button class="secondary-button" id="applyPreviewLevel" type="button">Preview level</button></div>
+              <div class="preview-actions"><button class="primary-button" id="runPreview" type="button">Run 3-state preview</button><button class="text-button" id="closePreview" type="button">Return to live state</button></div>
+              <div class="preview-footnote">Preview state is local to this page and never sends API commands.</div>
+            </div>
+          </article>
+
+          <article class="panel alerts-panel">
+            <div class="panel-heading"><div><div class="eyebrow">DATA QUALITY</div><h2>System observations</h2><p>Only source-backed freshness and data conditions.</p></div><span class="panel-icon">◇</span></div>
+            <div class="observation-list" id="observations"><div class="observation neutral"><span class="observation-mark">i</span><div><strong>Waiting for data</strong><p>Dashboard observations appear after the backend responds.</p></div></div></div>
+            <div class="observation-foot">No air-quality categories are inferred from raw MQ-135 ADC values.</div>
+          </article>
+        </div>
+      </section>
+      <footer class="page-footer"><span>Smart Shops WSN · Engineering view</span><span>Telemetry and control state sourced from the current backend</span></footer>
+    </main>
+  </div>
+</body>
+</html>
