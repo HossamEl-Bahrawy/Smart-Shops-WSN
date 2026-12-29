@@ -1,0 +1,13 @@
+field,type,description
+shop_id,integer,1 to 3 matching the sender MAC
+sequence_number,uint16,1 to 65535 then wraps to 1
+timestamp,uint32,Epoch seconds or 0 before time synchronization
+customers,integer,Current occupancy estimate
+current_a,float,Current in amperes
+power_w,float,Estimated power in watts
+temperature_c,float,DHT11 temperature in degrees Celsius
+humidity_pct,float,DHT11 relative humidity in percent
+mq135_raw_adc,integer,Raw ADC count from 0 to 4095 on Shop 1 only
+fan_level,integer,Applied software level from 0 to 2
+people_in_total,uint32,Cumulative confirmed entries
+people_out_total,uint32,Cumulative confirmed exits
