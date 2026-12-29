@@ -154,9 +154,7 @@ The [Python simulator](simulator/run_simulation.py) exercises the processing log
 
 ## Team and supervision
 
-| [<img src="https://avatars.githubusercontent.com/u/215701899?s=120" width="60" alt="Mohamed Hisham">](https://github.com/MohamedElsadek3) | [<img src="https://avatars.githubusercontent.com/u/295545257?s=120" width="60" alt="Jihad Yasser">](https://github.com/JihadYasserr) | [<img src="https://avatars.githubusercontent.com/u/295400700?s=120" width="60" alt="Mohamed Alaa">](https://github.com/MohamedAlaaCommAI) | **MI** | [<img src="https://avatars.githubusercontent.com/u/226555689?s=120" width="60" alt="Hossam Ahmed">](https://github.com/HossamEl-Bahrawy) | [<img src="https://avatars.githubusercontent.com/u/219504682?s=120" width="60" alt="Shahd Khaled">](https://github.com/Shahd-Khaled281) | [<img src="https://avatars.githubusercontent.com/u/261717791?s=120" width="60" alt="Mahmoud Mohamed">](https://github.com/mahmoudmohamedd1) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Mohamed Hisham](https://github.com/MohamedElsadek3) | [Jihad Yasser](https://github.com/JihadYasserr) | [Mohamed Alaa](https://github.com/MohamedAlaaCommAI) | Malak Ikramy | [Hossam Ahmed](https://github.com/HossamEl-Bahrawy) | [Shahd Khaled](https://github.com/Shahd-Khaled281) | [Mahmoud Mohamed](https://github.com/mahmoudmohamedd1) |
+[Mohamed Hisham](https://github.com/MohamedElsadek3), [Jihad Yasser](https://github.com/JihadYasserr), [Mohamed Alaa](https://github.com/MohamedAlaaCommAI), Malak Ikramy, [Hossam Ahmed](https://github.com/HossamEl-Bahrawy), [Shahd Khaled](https://github.com/Shahd-Khaled281) and [Mahmoud Mohamed](https://github.com/mahmoudmohamedd1)
 
 Supervised by **Dr. Shimaa Yousry**<br>
 Communication Systems Engineering · Faculty of Engineering · Benha National University
